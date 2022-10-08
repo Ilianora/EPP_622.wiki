@@ -12,3 +12,5 @@ This test will cover the following:
 [Step 1 - FastQC Analysis](https://github.com/Ilianora/EPP_622/wiki/Step-1---FastQC-Analysis)
 
 [Step 2 - Running Skewer](https://github.com/Ilianora/EPP_622/wiki/Step-2---Running-Skewer)
+
+[[Step 3 - Read Mapping]]
