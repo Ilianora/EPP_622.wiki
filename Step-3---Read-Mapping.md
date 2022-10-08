@@ -19,5 +19,6 @@ spack load samtools@1.9%gcc@8.4.1
 
 Next, we're going to symbolically link our reference genome and the indexed reference genome. Because this is for class, the genome has already been indexed. Typically, you would have to do it yourself. For your future reference, if you need to reference a genome, you can do as so:
 > ```
+> # Do not run this for this tutorial! Just an example!
 > bwa index <yourr_organism_reference_genome.fasta>
 > ```
