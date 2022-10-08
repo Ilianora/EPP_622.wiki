@@ -9,4 +9,5 @@ This test will cover the following:
 
 ... in order to identify high quality SNPs and indels against a reference genome.
 
+[[Step 1 - FastQC Analysis]]
 
