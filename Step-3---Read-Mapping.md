@@ -65,13 +65,25 @@ do
     | samtools view -bSh \
     | samtools sort \
     -@ 3 -m 4G \
-    -o $BASE_sorted.bam
+    -o $BASE-sorted.bam
 done
 ```
 Once we get our sorted files, we can use the `samtools flagstat` command to get stats on them. You can do this individually per sample.
 
 ```
-samtools flagstat <samplename>_sorted.bam > <samplename>_sorted.stats
+samtools flagstat <samplename>_-sorted.bam > <samplename>-sorted.stats
+```
+
+Once again, I'm going to make a for loop to do this more efficiently.
+
+```
+for stfs in *-sorted.bam
+do
+    BASE=$( basename $stfs | sed 's/-sorted.bam//g')
+    echo $BASE
+
+    samtools flagstat $BASE-sorted.bam > $BASE-sorted.stats
+done
 ```
 
 Then, we'll get our stats files. We can now use the `cat` command to get some information regarding our samples. You may notice the % of reads mapped, and this value may be very high (>99% reads mapped). However, the percentage is wrong because `bwa` only counts reads that map to the reference as input reads. To rectify this, we're going to use the `bc` command to do some math. If we first `cat` our file, we can get the number of reads mapped (note: not the percentage, but the actual number). We're going to record the number of mapped reads and the supplementary reads from the `cat` information.
