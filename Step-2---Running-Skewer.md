@@ -43,7 +43,7 @@ However, we have four samples, and we don't want to waste our time running these
 After we submit the for loop, we will see that there are progress bars as it runs all the samples. Once complete, you should have samples ending in -trimmed.log and -trimmed.fastq. We should check out these samples now to make sure our trimming and filtering worked. We can do this by running fastq and using `scp` to copy them to our Desktop again. 
 
 ```
-fastqc *fastq
+fastqc *trimmed.fastq
 ```
 
 Once you get your .html files, open a terminal connected to your computer and `cd` into your Desktop.
