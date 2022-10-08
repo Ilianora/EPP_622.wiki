@@ -61,3 +61,7 @@ scp '<yourusername>@sphinx.ag.utk.edu:/pickett_shared/teaching/EPP622_Fall2022/a
 ```
 
 You will see a progress bar for every sample. Now, open the .html files on your desktop to inspect your samples. For the test, take a screenshot of the top of one of the samples to show that you opened it on your desktop.
+
+## Assessing the FastQC files
+
+Once I open these, I look for how many sequences and the sequence length. These sequences look pretty high quality already, so we know we can ask these files to be pretty high quality downstream. Paying attention at this step will allow you to be able to determine your parameters for filtering and trimming in the next step.
