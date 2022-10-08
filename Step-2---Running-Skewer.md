@@ -33,7 +33,7 @@ However, we have four samples, and we don't want to waste our time running these
 
 `for f in *fastq
 
-do
+do`
 
 	BASE=$( basename $f | sed 's/_1.fastq//g')
 
