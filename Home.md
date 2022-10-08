@@ -1,5 +1,3 @@
-Welcome to the EPP_622 wiki!
-
 Welcome to the EPP 622 wiki for Test 2! 
 
 This test will cover the following: 
