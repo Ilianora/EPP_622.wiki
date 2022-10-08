@@ -32,14 +32,22 @@ Where the flags used represent:
 However, we have four samples, and we don't want to waste our time running these all individually. So, we'll use a for loop. A for loop is very helpful for repeating a command. This for loop will essentially look for any file ending in _1.fastq, and then it will remember that anything in front of that is the sample name (BASE). Then, we can tell it using the for loop to run through all samples with the BASE, which will be all the samples we have in our file. 
 
 `for f in *fastq`
+
 `do`
+
 	`BASE=$( basename $f | sed 's/_1.fastq//g')`
+
 	`echo $BASE`
 
+
 	`/sphinx_local/software/skewer/skewer \`
+
 	`-t 2 -l 95 -Q 30 \`
+
 	`-x AGATCGGAAGAGCGGTTCAGCAGGAATGCCGAGACCGATCTCGTATGCCGTCTTCTGCTTG \`
+
 	`$f -o $BASE `
+
 `done`
 
 
