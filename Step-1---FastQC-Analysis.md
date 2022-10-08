@@ -10,5 +10,9 @@ Then, we're going to go into that directory.
 
 `cd <yourusername>`
 
+We're going to make a directory within our personal test directory for our FastQC analysis.
+
+`mkdir 1_fastqc` 
+`cd 1_fastqc`
 
 
