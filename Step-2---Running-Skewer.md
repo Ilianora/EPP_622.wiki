@@ -38,7 +38,7 @@ After we submit the for loop, we will see that there are progress bars as it run
 
 Once you get your .html files, open a terminal connected to your computer and `cd` into your Desktop.
 
-`scp '<yourusername>@sphinx.ag.utk.edu:/pickett_shared/teaching/EPP622_Fall2022/analysis_test2/<yourusername>/2_skewer/*html' ./`
+```scp '<yourusername>@sphinx.ag.utk.edu:/pickett_shared/teaching/EPP622_Fall2022/analysis_test2/<yourusername>/2_skewer/*html' ./```
 
 
 
