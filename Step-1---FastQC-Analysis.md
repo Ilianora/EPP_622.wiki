@@ -1,4 +1,6 @@
-# Preparing files for the test
+# FastQC Analysis
+
+## Preparing files for test 2
 
 Before beginning the FastQC analysis, there's some housekeeping.
 
