@@ -44,4 +44,4 @@ We're now going to `scp`, or secure copy, our .html files from Sphinx servers to
 
 `scp '<yourusername>@sphinx.ag.utk.edu:/pickett_shared/teaching/EPP622_Fall2022/analysis_test2/mhennige/1_fastqc/*html' ./`
 
-You will see a progress bar for every sample. Now, open the .html files on your desktop to inspect your samples.
+You will see a progress bar for every sample. Now, open the .html files on your desktop to inspect your samples. For the test, take a screenshot of the top of one of the samples to show that you opened it on your desktop.
