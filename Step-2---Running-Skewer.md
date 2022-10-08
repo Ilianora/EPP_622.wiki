@@ -52,6 +52,9 @@ Once you get your .html files, open a terminal connected to your computer and `c
 scp '<yourusername>@sphinx.ag.utk.edu:/pickett_shared/teaching/EPP622_Fall2022/analysis_test2/<yourusername>/2_skewer/*html' ./
 ```
 
+## Assessing the FastQC output
+
+Once I look at the trimmed files, I make note that they are majorly above Q30. I did not lose a majority of my reads to the quality filtering. If I have trouble downstream, I will revisit this step. However, these look entirely normal to proceed. 
 
 
 
