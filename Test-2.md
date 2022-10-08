@@ -11,3 +11,5 @@ This test will cover the following:
 
 [[Step 1 - FastQC Analysis]]
 
+[[Step 2 - Running Skewer]]
+
