@@ -65,7 +65,33 @@ do
     | samtools view -bSh \
     | samtools sort \
     -@ 3 -m 4G \
-    -o $BASE
+    -o $BASE_sorted.bam
 done
 ```
+Once we get our sorted files, we can use the `samtools flagstat` command to get stats on them. You can do this individually per sample.
+
+```
+samtools flagstat <samplename>_sorted.bam > <samplename>_sorted.stats
+```
+
+Then, we'll get our stats files. We can now use the `cat` command to get some information regarding our samples. You may notice the % of reads mapped, and this value may be very high (>99% reads mapped). However, the percentage is wrong because `bwa` only counts reads that map to the reference as input reads. To rectify this, we're going to use the `bc` command to do some math. If we first `cat` our file, we can get the number of reads mapped (note: not the percentage, but the actual number). We're going to record the number of mapped reads and the supplementary reads from the `cat` information.
+
+```
+cat <samplename>_sorted.stats
+```
+
+But because I think it's a little bit inefficient to `cat` files one by one, I'll use grep to combine the files together. Since it will still contain the name at the front of the code, I can still tell which reads came from where. You could even `scp` this to your Desktop in the case you had a large number of files and try to play with it a different, maybe more efficient way. 
+
+```
+grep "" *.stats > stats_files.txt
+cat stats_files.txt
+```
+
+So now we have our mapped and supplementary reads written down. We want to know how many of these reads actually were mapped, since `bwa` is inaccurate. Now, let's go ahead and do the second part of this - looking at the trimmed samples and doing some math. 
+
+```
+spack load bc%gcc@8.4.1
+echo $(cat <samplename>-trimmed.fastq | wc -l)/4 | bc
+```
+
 
