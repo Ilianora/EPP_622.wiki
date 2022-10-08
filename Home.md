@@ -9,3 +9,6 @@ This test will cover the following:
 
 ... in order to identify high quality SNPs and indels against a reference genome.
 
+[Step 1 - FastQC Analysis](https://github.com/Ilianora/EPP_622/wiki/Step-1---FastQC-Analysis)
+
+[Step 2 - Running Skewer](https://github.com/Ilianora/EPP_622/wiki/Step-2---Running-Skewer)
