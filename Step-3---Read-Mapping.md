@@ -56,6 +56,16 @@ But of course, we want to run it all at once. So we're going to write another fo
 ```
 for b in *trimmed.fastq
 do
+    BASE=$( basename $b | sed 's/-trimmed.fastq//g')
+    echo $BASE
 
+    bwa mem -t 3 \
+    solenopsis_genome_index/UNIL_Sinv_3.0.fasta \
+   $BASE-trimmed.fastq \
+    | samtools view -bSh \
+    | samtools sort \
+    -@ 3 -m 4G \
+    -o $BASE
+done
 ```
 
