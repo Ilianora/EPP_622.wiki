@@ -32,13 +32,14 @@ This should deposit 4 fastq files into your 1_fastqc directory. You can check th
 
 ## Running FastQC
 
-In order to run FastQC, we will first have the load it through spack.
+In order to run FastQC, we will first have the load it through spack. Additionally, we will also make note of the version we're using. Since packages can update and functionality can change, it's always important to report your package version. We will use the `fastqc -v` to record our version number.
 
 ```
 spack load fastqc
+fastqc -v
 ```
 
-Now that the package is loaded, we can view the help information to decide what arguments we will need for our filtering. You can do this using `fastqc -h`. 
+Now that the package is loaded, and we know that we're using FastQC v0.11.9,  we can view the help information to decide what arguments we will need for our filtering. You can do this using `fastqc -h`. 
 
 Knowing our options, we're going to run the function. Once again, we're going to use the wildcard to let it know we want to run FastQC on all the files.
 
