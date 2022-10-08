@@ -6,6 +6,7 @@ This test will cover the following:
 * Read mapping
 * Adding read groups
 * Variant calling
+
 ... in order to identify high quality SNPs and indels against a reference genome.
 
 
