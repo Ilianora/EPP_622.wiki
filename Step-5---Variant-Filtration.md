@@ -106,6 +106,14 @@ Typically, you would have a step here that is technically variant quality score 
         -filter-name "ReadPosRankSum" -filter "ReadPosRankSum < -8.0" 
 ```
 
+In the above code, the arguments that we include for filtering are:
+> * QD = QualByDepth
+> * FS = FisherStrand - filter for strand bias
+> * SOR = StrandOddsRatio
+> * MQ = RMSMappingQuality
+> * MQRankSum = MappingQualityRankSumTest
+> * ReadPosRankSum
+
 Out of this, we get the filtered files. We see both samples that passed and failed checks. So now, we're going to filter our data to only get the variants that passed using bcftools. 
 
 ```
