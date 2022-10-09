@@ -117,3 +117,11 @@ do
 done
 ```
 
+Just to give an example for the future:
+> SRR6922141 1,051,910 / 1,068,311 * 100 = 98.47 %
+> SRR6922185 1,225,386 / 1,254,903 * 100 = 97.65 %
+> SRR6922187 986,550 / 993,372 * 100 = 99.31 %
+> SRR6922236 922,747 / 928,913 * 100 = 99.34 %
+
+Importantly, this step indicates that we've kinda done everything right. When the majority of our reads map back, we know that our filtering parameters worked. Thus, I feel comfortable using these data downstream. 
+
