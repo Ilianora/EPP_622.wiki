@@ -106,3 +106,14 @@ Typically, you would have a step here that is technically variant quality score 
         -filter-name "ReadPosRankSum" -filter "ReadPosRankSum < -8.0" 
 ```
 
+Out of this, we get the filtered files. We see both samples that passed and failed checks. So now, we're going to filter our data to only get the variants that passed using bcftools. 
+
+```
+bcftools stats -f "PASS,." solenopsis_combined.vcf.gz >solenopsis_combined.vcf.stats.txt
+
+bcftools stats -f "PASS,." solenopsis_combined.Basicfilters.vcf.gz >solenopsis_combined.Basicfilters.vcf.stats.txt
+
+bcftools stats -f "PASS,." solenopsis_combined.GATKfilters.vcf.gz >solenopsis_combined.GATKfilters.vcf.stats.txt
+grep 'number of SNPs:' *stats.txt
+```
+
