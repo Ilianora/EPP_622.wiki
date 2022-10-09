@@ -141,7 +141,25 @@ do
 done
 ```
 
-Now we'll have our realigned reads as well. 
+Now we'll have our realigned reads as well. Now that we have them, what do we do with them? We want to know the SNPs that were called. We can visualize these data a few ways. The file will be pretty big. The following examples will just be for one sample.
+
+```
+tail SRR6922141.g.vcf
+```
+
+When we visualize this, I see a lot of <NON_REF> columns. This is likely not a real SNP. But we can use nano/vim/whatever your preferred device is to dig through the data some more.
+
+```
+spack load nano
+```
+
+I'm going to use nano to visualize one of my .vcf files.
+
+```
+nano SRR6922141.vcf
+```
+
+Once you're in the file, you can scroll down to see all the information. There's definitely a lot of information there. You can use CTRL + w to search, and CTRL + v to page down past the header information. 
 
 ## Running IGV
 
