@@ -121,18 +121,6 @@ done
 
 Once this is complete, we should have a .vcf file for every sample. This file will contain the called SNPs and indels. 
 
-## Running IGV
-
-Once we have our .vcf files, we can use IGV to visualize where our variants are in relation to the reference genome. We're going to `scp` the following files to our Desktop (so, open a new terminal):
-* reference genome
-* indexed reference genome (.fai)
-* the reads that have been sorted and read groups have been added (-sorted.RG.bam)
-* the reads that have been sorted, read groups added, and indexed (-sorted.RG.bam.bai)
-* the reads that have been sorted, read groups added, and realigned (-sorted.RG.realigned.bam)
-* the reads that have been sorted, read groups added, realigned, and indexed (-sorted.RG.realigned.bam.bai)
-
-Once you scp these onto your desktop, we can then open IGV to put the information in.
-
 ## Run GATK to get a .g.vcf
 
 While we have the .vcf, we are also going to call SNPs and indels using GVCF mode. This will keep a record of every gene whether or not a variant was called at the position. While this makes these files bigger and ... clunkier, we can get some really useful information from it. From this code, we'll also be able to see realigned reads. 
@@ -153,4 +141,17 @@ do
 done
 ```
 
+## Running IGV
+
+[IGV Software](https://software.broadinstitute.org/software/igv/)
+
+Once we have our .vcf files, we can use IGV to visualize where our variants are in relation to the reference genome. We're going to `scp` the following files to our Desktop (so, open a new terminal):
+* reference genome
+* indexed reference genome (.fai)
+* the reads that have been sorted and read groups have been added (-sorted.RG.bam)
+* the reads that have been sorted, read groups added, and indexed (-sorted.RG.bam.bai)
+* the reads that have been sorted, read groups added, and realigned (-sorted.RG.realigned.bam)
+* the reads that have been sorted, read groups added, realigned, and indexed (-sorted.RG.realigned.bam.bai)
+
+Once you scp these onto your desktop, we can then open IGV to put the information in. IGV is used to visualize and interact with genomic data.  The benefit of IGV is we can tell if the SNPs in our vcf file are supported by what we can visualize in IGV. Then, we can also find examples of read realignment by GATK. 
 
