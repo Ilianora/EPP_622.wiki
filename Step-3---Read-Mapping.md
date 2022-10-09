@@ -41,15 +41,15 @@ ln -s ../2_skewer/*trimmed.fastq .
 
 We can check that everything moved over using `ls`. Now to explain a little of why we loaded the packages that we did. The BWA package will run the analysis, but its output will be a SAM file. Therefore, we have to open the samtools package. We've already done this above, so we can proceed to using the bwa command, which will output a SAM file that will be converted to a BAM file. If we were to run this on just one sample, it would look like the code below:
 
-```
-bwa mem -t 3 \
-solenopsis_genome_index/UNIL_Sinv_3.0.fasta \
-<your_assigned_read_set>-trimmed.fastq \
-| samtools view -bSh \
-| samtools sort \
--@ 3 -m 4G \
--o <your_assigned_read_set>_sorted.bam 
-```
+> ```
+> bwa mem -t 3 \
+> solenopsis_genome_index/UNIL_Sinv_3.0.fasta \
+> <your_assigned_read_set>-trimmed.fastq \
+> | samtools view -bSh \
+> | samtools sort \
+> -@ 3 -m 4G \
+> -o <your_assigned_read_set>_sorted.bam 
+> ```
 
 But of course, we want to run it all at once. So we're going to write another for loop. 
 
@@ -70,9 +70,9 @@ done
 ```
 Once we get our sorted files, we can use the `samtools flagstat` command to get stats on them. You can do this individually per sample.
 
-```
-samtools flagstat <samplename>_-sorted.bam > <samplename>-sorted.stats
-```
+> ```
+> samtools flagstat <samplename>_-sorted.bam > <samplename>-sorted.stats
+> ```
 
 Once again, I'm going to make a for loop to do this more efficiently.
 
@@ -88,9 +88,9 @@ done
 
 Then, we'll get our stats files. We can now use the `cat` command to get some information regarding our samples. You may notice the % of reads mapped, and this value may be very high (>99% reads mapped). However, the percentage is wrong because `bwa` only counts reads that map to the reference as input reads. To rectify this, we're going to use the `bc` command to do some math. If we first `cat` our file, we can get the number of reads mapped (note: not the percentage, but the actual number). We're going to record the number of mapped reads and the supplementary reads from the `cat` information.
 
-```
-cat <samplename>_sorted.stats
-```
+> ```
+> cat <samplename>_sorted.stats
+> ```
 
 But because I think it's a little bit inefficient to `cat` files one by one, I'll use grep to combine the files together. Since it will still contain the name at the front of the code, I can still tell which reads came from where. You could even `scp` this to your Desktop in the case you had a large number of files and try to play with it a different, maybe more efficient way. 
 
@@ -103,8 +103,10 @@ So now we have our mapped and supplementary reads written down. We want to know 
 
 ```
 spack load bc%gcc@8.4.1
-echo $(cat <samplename>-trimmed.fastq | wc -l)/4 | bc
 ```
+> ```
+> echo $(cat <samplename>-trimmed.fastq | wc -l)/4 | bc
+> ```
 
 Because I also find this inefficient, here's another for loop. This code will print the name of the file and the resulting 'math' done, which gives us the original reads before the mapping. The numbers we get here will function as our denominator. 
 
