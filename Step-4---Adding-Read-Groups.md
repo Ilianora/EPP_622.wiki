@@ -1,4 +1,4 @@
-# Using GATK to Add Read Groups
+# Using GATK to Call SNPs/Indels
 
 ## GATK
 
