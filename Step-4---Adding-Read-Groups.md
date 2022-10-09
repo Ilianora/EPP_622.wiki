@@ -126,20 +126,22 @@ Once this is complete, we should have a .vcf file for every sample. This file wi
 While we have the .vcf, we are also going to call SNPs and indels using GVCF mode. This will keep a record of every gene whether or not a variant was called at the position. While this makes these files bigger and ... clunkier, we can get some really useful information from it. From this code, we'll also be able to see realigned reads. 
 
 ```
-for f in *_sorted.RG.bam
+for gvcf in *-sorted.RG.bam
 do
-        BASE=$( basename $f | sed 's/-trimmed_sorted.RG.bam*//g' )
-        echo "BASE $BASE"
+        BASE=$( basename $gvcf | sed 's/-sorted.RG.bam*//g' )
+        echo $BASE
 
         /pickett_shared/software/gatk-4.2.6.1/gatk HaplotypeCaller \
         -R UNIL_Sinv_3.0.fasta \
-        -I $f \
-        -O ${BASE}.g.vcf \
+        -I $BASE-sorted.RG.bam \
+        -O $BASE.g.vcf \
         -ERC GVCF \
-        -bamout ${BASE}_sorted.RG.realigned.bam
+        -bamout $BASE-sorted.RG.realigned.bam
 
 done
 ```
+
+Now we'll have our realigned reads as well. 
 
 ## Running IGV
 
