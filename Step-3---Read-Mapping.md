@@ -106,4 +106,14 @@ spack load bc%gcc@8.4.1
 echo $(cat <samplename>-trimmed.fastq | wc -l)/4 | bc
 ```
 
+Because I also find this inefficient, here's another for loop. This code will print the name of the file and the resulting 'math' done, which gives us the original reads before the mapping. The numbers we get here will function as our denominator. 
+
+```
+for trimno in *.fastq
+do
+    BASE=$( basename $trimno | sed 's/-filtered.fastq//g')
+    echo $BASE
+    echo $(cat $BASE-trimmed.fastq | wc -l)/4 | bc
+done
+```
 
