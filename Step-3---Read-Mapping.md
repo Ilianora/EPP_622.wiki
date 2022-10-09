@@ -104,6 +104,7 @@ So now we have our mapped and supplementary reads written down. We want to know 
 ```
 spack load bc%gcc@8.4.1
 ```
+
 > ```
 > echo $(cat <samplename>-trimmed.fastq | wc -l)/4 | bc
 > ```
