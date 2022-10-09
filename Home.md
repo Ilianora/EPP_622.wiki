@@ -16,3 +16,5 @@ This test will cover the following:
 [[Step 3 - Read Mapping]]
 
 [[Step 4 - Adding Read Groups]]
+
+[[Step 5 - Variant Filtration]]
