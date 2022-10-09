@@ -75,6 +75,16 @@ mkdir 4_gatk
 cd 4_gatk/
 ```
 
+Once we do that, we have to soft link our files again - we want to include our BAM files with read groups, the indexed BAM files with read groups (ending in .bai), and the reference genome.
+
+```
+ln -s ../3_bwa/*-sorted.RG.bam .
+
+ln -s ../3_bwa/*-sorted.RG.bam.bai .
+
+ln -s /pickett_shared/teaching/EPP622_Fall2022/raw_data/solenopsis_invicta/genome/UNIL_Sinv_3.0.fasta
+```
+
 Let's prepare the reference for GATK.
 
 ```
@@ -84,6 +94,63 @@ samtools faidx UNIL_Sinv_3.0.fasta
 
 This will output our .dict file. Once we have this, we can call SNPs and indels. We're going to run two types of GATK analyses. 
 
+The first one will output a .vcf file. This file will have called variants. The below code is if you were to run it on a singular sample.
 
+> ```
+> /pickett_shared/software/gatk-4.2.6.1/gatk HaplotypeCaller \
+>         -R UNIL_Sinv_3.0.fasta \
+>         -I <your_read_set>_sorted.RG.bam \
+>         -O <your_read_set>.vcf
+> ```
+
+Here's the for loop we'll use to run it across all the files.
+
+```
+for vcf in *-sorted.RG.bam
+do
+ BASE=$( basename $vcf | sed 's/-sorted.RG.bam//g')
+echo $BASE
+
+/pickett_shared/software/gatk-4.2.6.1/gatk HaplotypeCaller \
+    -R UNIL_Sinv_3.0.fasta \
+    -I $BASE-sorted.RG.bam \
+    -O $BASE.vcf
+
+done
+```
+
+Once this is complete, we should have a .vcf file for every sample. This file will contain the called SNPs and indels. 
+
+## Running IGV
+
+Once we have our .vcf files, we can use IGV to visualize where our variants are in relation to the reference genome. We're going to `scp` the following files to our Desktop (so, open a new terminal):
+* reference genome
+* indexed reference genome (.fai)
+* the reads that have been sorted and read groups have been added (-sorted.RG.bam)
+* the reads that have been sorted, read groups added, and indexed (-sorted.RG.bam.bai)
+* the reads that have been sorted, read groups added, and realigned (-sorted.RG.realigned.bam)
+* the reads that have been sorted, read groups added, realigned, and indexed (-sorted.RG.realigned.bam.bai)
+
+Once you scp these onto your desktop, we can then open IGV to put the information in.
+
+## Run GATK to get a .g.vcf
+
+While we have the .vcf, we are also going to call SNPs and indels using GVCF mode. This will keep a record of every gene whether or not a variant was called at the position. While this makes these files bigger and ... clunkier, we can get some really useful information from it. From this code, we'll also be able to see realigned reads. 
+
+```
+for f in *_sorted.RG.bam
+do
+        BASE=$( basename $f | sed 's/-trimmed_sorted.RG.bam*//g' )
+        echo "BASE $BASE"
+
+        /pickett_shared/software/gatk-4.2.6.1/gatk HaplotypeCaller \
+        -R UNIL_Sinv_3.0.fasta \
+        -I $f \
+        -O ${BASE}.g.vcf \
+        -ERC GVCF \
+        -bamout ${BASE}_sorted.RG.realigned.bam
+
+done
+```
 
 
