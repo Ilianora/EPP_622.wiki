@@ -121,6 +121,27 @@ done
 
 Once this is complete, we should have a .vcf file for every sample. This file will contain the called SNPs and indels. 
 
+Now, we want to get information on these SNPs and indels that aren't wildly overwhelming. We're going to use `bcftools` to get stats on our files.
+
+```
+spack load bcftools
+```
+
+We can run it on a singular sample as described below...
+
+
+...but here's another for loop to do it for you. I've also included `grep` at the end to pull out the information we're interested in.
+
+```
+for bcfstats in *.vcf
+do
+    BASE=$( basename $bcfstats | sed 's/.vcf//g')
+    echo $BASE
+
+    bcftools stats $BASE.vcf > $BASE-vcf_stats.txt
+done
+```
+
 ## Run GATK to get a .g.vcf
 
 While we have the .vcf, we are also going to call SNPs and indels using GVCF mode. This will keep a record of every gene whether or not a variant was called at the position. While this makes these files bigger and ... clunkier, we can get some really useful information from it. From this code, we'll also be able to see realigned reads. 
