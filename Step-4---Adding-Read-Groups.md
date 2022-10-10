@@ -129,8 +129,11 @@ spack load bcftools
 
 We can run it on a singular sample as described below...
 
+> ```
+> bcftools stats <samplename>.vcf > <samplename>.vcf.stats.txt
+> ```
 
-...but here's another for loop to do it for you. I've also included `grep` at the end to pull out the information we're interested in.
+...but here's another for loop to do it for you. 
 
 ```
 for bcfstats in *.vcf
@@ -140,6 +143,14 @@ do
 
     bcftools stats $BASE.vcf > $BASE-vcf_stats.txt
 done
+```
+
+Once we get all of these individual stats files, I'm going to pull out the stats info I want from them. Then, I'm going to examine the resultant .txt file in nano to pull out the number of SNPs and indels per sample.
+
+```
+grep "" *-vcf_stats.txt > stats_files.txt
+spack load nano
+nano stats_files.txt
 ```
 
 ## Run GATK to get a .g.vcf
