@@ -119,7 +119,13 @@ echo $BASE
 done
 ```
 
-Once this is complete, we should have a .vcf file for every sample. This file will contain the called SNPs and indels. 
+Once this is complete, we should have a .vcf file for every sample. This file will contain the called SNPs and indels. We can get a glimpse of what's in this by doing the following:
+
+```
+tail <samplename>.vcf
+```
+
+Which will show us the last few lines of one of the samples. 
 
 Now, we want to get information on these SNPs and indels that aren't wildly overwhelming. We're going to use `bcftools` to get stats on our files.
 
