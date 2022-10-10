@@ -14,7 +14,7 @@ This test will cover the following:
 
 [Step 2 - Running Skewer](https://github.com/Ilianora/EPP_622/wiki/Step-2---Running-Skewer)
 * In this step, we will use Skewer to filter and trim samples.
-[nolvasan](https://www.google.com/search?q=nolvasan&rlz=1C1GCEU_enUS863US863&oq=nolvasan&aqs=chrome..69i57j0i512l9.1116j1j7&sourceid=chrome&ie=UTF-8)
+
 [[Step 3 - Read Mapping]]
 * In this step, we will map reads back to the genome
 
