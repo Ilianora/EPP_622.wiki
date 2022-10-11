@@ -71,7 +71,7 @@ done
 Once we get our sorted files, we can use the `samtools flagstat` command to get stats on them. You can do this individually per sample.
 
 > ```
-> samtools flagstat <samplename>_-sorted.bam > <samplename>-sorted.stats
+> samtools flagstat <samplename>-sorted.bam > <samplename>-sorted.stats
 > ```
 
 Once again, I'm going to make a for loop to do this more efficiently.
