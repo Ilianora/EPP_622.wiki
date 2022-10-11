@@ -117,11 +117,15 @@ grep 'number of indels:' *stats.txt
 Number of SNPs
 
 > solenopsis_combined.Basicfilters.vcf.stats.txt:SN       0 number of SNPs:       3194
+>
 > solenopsis_combined.GATKfilters.vcf.stats.txt:SN 0      number of SNPs: 36851
+>
 > solenopsis_combined.vcf.stats.txt:SN 0  number of SNPs: 52557
 
 Number of indels
 
 > solenopsis_combined.Basicfilters.vcf.stats.txt:SN       0 number of indels:     333
+>
 > solenopsis_combined.GATKfilters.vcf.stats.txt:SN 0      number of indels:       5130
+>
 > solenopsis_combined.vcf.stats.txt:SN 0  number of indels: 7442
