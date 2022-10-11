@@ -75,12 +75,14 @@ gunzip solenopsis_combined.vcf.gz
 ```
 
 ```
+# Just an example of a 'basic filter' - you don't need to run this
 /pickett_shared/software/gatk-4.2.6.1/gatk VariantFiltration \
         -R UNIL_Sinv_3.0.fasta  \
         -V solenopsis_combined.vcf \
         -O solenopsis_combined.Basicfilters.vcf.gz \
         -filter-name "basic_filter" -filter "QUAL > 20.0 && DP > 5"
 
+# Variant filtration per GATK recommendations - you should run this
 /pickett_shared/software/gatk-4.2.6.1/gatk VariantFiltration \
         -R UNIL_Sinv_3.0.fasta  \
         -V solenopsis_combined.vcf \
