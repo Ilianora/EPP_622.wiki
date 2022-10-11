@@ -4,7 +4,7 @@
 
 The same as within the course, we are going to follow GATK best practices as described [here.](https://gatk.broadinstitute.org/hc/en-us/articles/360035535932-Germline-short-variant-discovery-SNPs-Indels-)
 
-GATK is used to identify short variants (SNPs and Indels) in one or more individuals to produce a joint callset in VCF format. 
+GATK is used to identify short variants (SNPs and Indels) in one or more individuals to produce a joint callset in VCF format. Throughout this tutorial, we use v4.2.6.1.
 
 Some of this gets kinda repetitive kinda fast, so I've broken it down into further categories to try to make it as clear as possible.
 
