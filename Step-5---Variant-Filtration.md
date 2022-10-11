@@ -111,4 +111,8 @@ bcftools stats -f "PASS,." solenopsis_combined.Basicfilters.vcf.gz >solenopsis_c
 bcftools stats -f "PASS,." solenopsis_combined.GATKfilters.vcf.gz >solenopsis_combined.GATKfilters.vcf.stats.txt
 grep 'number of SNPs:' *stats.txt
 ```
+> solenopsis_combined.Basicfilters.vcf.stats.txt:SN       0 number of SNPs:       3194
 
+> solenopsis_combined.GATKfilters.vcf.stats.txt:SN 0      number of SNPs: 36851
+
+> solenopsis_combined.vcf.stats.txt:SN 0  number of SNPs: 52557
