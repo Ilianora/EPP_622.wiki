@@ -68,9 +68,11 @@ spack load bcftools
 bcftools stats solenopsis_combined.vcf.gz > solenopsis_combined.vcf.stats.txt
 ```
 
-Typically, you would have a step here that is technically variant quality score recalibration (VQSR). However, that depends on high-quality sets of known variants to use as training. Since we don't have that information, we're going to do some hard threshold filtering.
+Typically, you would have a step here that is technically variant quality score recalibration (VQSR). However, that depends on high-quality sets of known variants to use as training. Since we don't have that information, we're going to do some hard threshold filtering. We'll also need to unzip our `solenopsis_combined.vcf` file.
 
 ```
+gunzip solenopsis_combined.vcf.gz
+
 /pickett_shared/software/gatk-4.2.6.1/gatk VariantFiltration \
         -R UNIL_Sinv_3.0.fasta  \
         -V solenopsis_combined.vcf \
