@@ -38,6 +38,8 @@ Where the flags used represent:
 > * `-Q` is the minimum mean quality score (Phred) score of the sequence across the entire read length
 > * `-x` is our 3' end adapter sequence
 
+When we run this, we also can see that we're using Skewer v0.2.2.
+
 However, we have four samples, and we don't want to waste our time running these all individually. So, we'll use a for loop. A for loop is very helpful for repeating a command. This for loop will essentially look for any file ending in _1.fastq, and then it will remember that anything in front of that is the sample name (BASE). Then, we can tell it using the for loop to run through all samples with the BASE, which will be all the samples we have in our file. 
 
 ```
