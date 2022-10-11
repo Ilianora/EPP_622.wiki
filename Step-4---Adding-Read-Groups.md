@@ -20,7 +20,7 @@ spack load samtools@1.9
 
 ## Using Picard Tools to assign read groups and then index your samples
 
-Picard Tools uses java to add read groups. First, I'll show you the basic code that we could use. However, you know that I won't stand to run it all one by one...
+Picard Tools uses java to add read groups. In the name, we can see we're using v2.27.4. First, I'll show you the basic code that we could use. However, you know that I won't stand to run it all one by one...
 
 > ```
 > java -jar /pickett_shared/software/picard-2.27.4/picard.jar AddOrReplaceReadGroups \
