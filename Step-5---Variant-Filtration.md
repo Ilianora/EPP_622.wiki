@@ -72,6 +72,14 @@ Typically, you would have a step here that is technically variant quality score 
 
 ```
 gunzip solenopsis_combined.vcf.gz
+```
+
+```
+/pickett_shared/software/gatk-4.2.6.1/gatk VariantFiltration \
+        -R UNIL_Sinv_3.0.fasta  \
+        -V solenopsis_combined.vcf \
+        -O solenopsis_combined.Basicfilters.vcf.gz \
+        -filter-name "basic_filter" -filter "QUAL > 20.0 && DP > 5"
 
 /pickett_shared/software/gatk-4.2.6.1/gatk VariantFiltration \
         -R UNIL_Sinv_3.0.fasta  \
